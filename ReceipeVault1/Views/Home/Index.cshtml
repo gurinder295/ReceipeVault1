@@ -1,0 +1,55 @@
+﻿@{
+    ViewData["Title"] = "Home";
+}
+
+<div class="container mt-5">
+    <div class="text-center">
+
+        <h1 class="display-4 fw-bold">
+            Welcome to Recipe Vault!
+        </h1>
+
+        <p class="lead mt-3">
+            Your personal collection of delicious recipes.
+        </p>
+
+        <hr class="my-4" />
+
+        <div class="mx-auto" style="max-width: 800px;">
+
+            <p>
+                Recipe Vault is a web application designed to
+                help users organize and manage their favourite
+                recipes, ingredients, and cooking instructions.
+            </p>
+
+            <p>
+                Users can create, view, update, and delete
+                recipes and manage the ingredients associated
+                with each recipe.
+            </p>
+
+            <p>
+                Store your favourite meals in one convenient
+                place and make cooking easier!
+            </p>
+
+        </div>
+
+        <div class="mt-4">
+
+            <a asp-controller="Recipes"
+               asp-action="Index"
+               class="btn btn-primary btn-lg m-2">
+                Browse Recipes
+            </a>
+
+            <a asp-controller="Ingredients"
+               asp-action="Index"
+               class="btn btn-success btn-lg m-2">
+                Manage Ingredients
+            </a>
+
+        </div>
+    </div>
+</div>
