@@ -9,37 +9,48 @@
 
     <script type="importmap"></script>
 
-    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
-    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
-    <link rel="stylesheet" href="~/ReceipeVault1.styles.css" asp-append-version="true" />
+    <link rel="stylesheet"
+          href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+
+    <link rel="stylesheet"
+          href="~/css/site.css"
+          asp-append-version="true" />
+
+    <link rel="stylesheet"
+          href="~/ReceipeVault1.styles.css"
+          asp-append-version="true" />
 </head>
 
-<body>
+<body class="d-flex flex-column min-vh-100">
+
     <header>
-        <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-light bg-white border-bottom box-shadow mb-3">
+        <nav class="navbar navbar-expand-sm navbar-light bg-white border-bottom box-shadow mb-3">
             <div class="container-fluid">
 
-                <a class="navbar-brand"
+                <!-- Website Brand -->
+                <a class="navbar-brand fw-bold text-success"
                    asp-area=""
                    asp-controller="Home"
                    asp-action="Index">
                     Recipe Vault
                 </a>
 
+                <!-- Mobile Navigation -->
                 <button class="navbar-toggler"
                         type="button"
                         data-bs-toggle="collapse"
-                        data-bs-target=".navbar-collapse"
-                        aria-controls="navbarSupportedContent"
+                        data-bs-target="#mainNavbar"
+                        aria-controls="mainNavbar"
                         aria-expanded="false"
                         aria-label="Toggle navigation">
-
                     <span class="navbar-toggler-icon"></span>
                 </button>
 
-                <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
+                <div class="collapse navbar-collapse"
+                     id="mainNavbar">
 
-                    <ul class="navbar-nav flex-grow-1">
+                    <!-- Navigation Links -->
+                    <ul class="navbar-nav me-auto mb-2 mb-sm-0">
 
                         <li class="nav-item">
                             <a class="nav-link text-dark"
@@ -47,24 +58,6 @@
                                asp-controller="Home"
                                asp-action="Index">
                                 Home
-                            </a>
-                        </li>
-
-                        <li class="nav-item">
-                            <a class="nav-link text-dark"
-                               asp-area=""
-                               asp-controller="Recipes"
-                               asp-action="Index">
-                                Recipes
-                            </a>
-                        </li>
-
-                        <li class="nav-item">
-                            <a class="nav-link text-dark"
-                               asp-area=""
-                               asp-controller="Ingredients"
-                               asp-action="Index">
-                                Ingredients
                             </a>
                         </li>
 
@@ -79,6 +72,7 @@
 
                     </ul>
 
+                    <!-- Authentication Links -->
                     <partial name="_LoginPartial" />
 
                 </div>
@@ -86,32 +80,43 @@
         </nav>
     </header>
 
-    <div class="container">
+    <!-- Main Page Content -->
+    <div class="container flex-grow-1">
         <main role="main" class="pb-3">
             @RenderBody()
         </main>
     </div>
 
-    <footer class="border-top footer text-muted">
+    <!-- Footer -->
+    <footer class="border-top bg-light text-muted mt-auto">
         <div class="container text-center py-3">
 
-            &copy; 2026 - Recipe Vault |
+            <p class="mb-1">
+                &copy; 2026 - Recipe Vault
+            </p>
 
-             Gurinder Meelu
+            <p class="mb-1">
+                Developed by Gurinder Meelu
+            </p>
 
+            <p class="mb-1">
+                Student #: 200622633
+            </p>
 
-            Student #: 200622633
-
-            COMP 2084 - Web Programming
+            <p class="mb-0">
+                COMP 2084 - Web Programming
+            </p>
 
         </div>
     </footer>
 
+    <!-- JavaScript Files -->
     <script src="~/lib/jquery/dist/jquery.min.js"></script>
 
     <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
 
-    <script src="~/js/site.js" asp-append-version="true"></script>
+    <script src="~/js/site.js"
+            asp-append-version="true"></script>
 
     @await RenderSectionAsync("Scripts", required: false)
 

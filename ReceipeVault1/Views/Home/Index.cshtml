@@ -3,53 +3,77 @@
 }
 
 <div class="container mt-5">
-    <div class="text-center">
 
-        <h1 class="display-4 fw-bold">
-            Welcome to Recipe Vault!
+    <div class="text-center mb-5">
+
+        <h1 class="display-4 fw-bold text-success">
+            Welcome to Recipe Vault
         </h1>
 
         <p class="lead mt-3">
-            Your personal collection of delicious recipes.
+            Your personal place to organize and manage
+            cooking recipes and their ingredients.
         </p>
 
-        <hr class="my-4" />
-
-        <div class="mx-auto" style="max-width: 800px;">
-
-            <p>
-                Recipe Vault is a web application designed to
-                help users organize and manage their favourite
-                recipes, ingredients, and cooking instructions.
-            </p>
-
-            <p>
-                Users can create, view, update, and delete
-                recipes and manage the ingredients associated
-                with each recipe.
-            </p>
-
-            <p>
-                Store your favourite meals in one convenient
-                place and make cooking easier!
-            </p>
-
-        </div>
-
-        <div class="mt-4">
-
-            <a asp-controller="Recipes"
-               asp-action="Index"
-               class="btn btn-primary btn-lg m-2">
-                Browse Recipes
-            </a>
-
-            <a asp-controller="Ingredients"
-               asp-action="Index"
-               class="btn btn-success btn-lg m-2">
-                Manage Ingredients
-            </a>
-
-        </div>
     </div>
+
+    <div class="row g-4">
+
+        <div class="col-md-6">
+            <div class="card h-100 shadow-sm">
+                <div class="card-body">
+
+                    <h3 class="card-title text-success">
+                        Recipe Management
+                    </h3>
+
+                    <p class="card-text">
+                        Recipe Vault stores information about
+                        recipes, including their names,
+                        descriptions, cooking times,
+                        and preparation instructions.
+                    </p>
+
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="card h-100 shadow-sm">
+                <div class="card-body">
+
+                    <h3 class="card-title text-success">
+                        Ingredient Management
+                    </h3>
+
+                    <p class="card-text">
+                        Each recipe can contain multiple
+                        ingredients. Ingredient information
+                        includes the ingredient name,
+                        quantity, and measurement unit.
+                    </p>
+
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="text-center mt-5">
+
+        <h2>About Recipe Vault</h2>
+
+        <p class="mt-3">
+            Recipe Vault is an ASP.NET Core MVC web
+            application developed for COMP 2084 -
+            Web Programming at Georgian College.
+
+            The application uses C#, Entity Framework
+            Core, and SQL Server to organize recipe
+            and ingredient information through
+            a one-to-many database relationship.
+        </p>
+
+    </div>
+
 </div>
