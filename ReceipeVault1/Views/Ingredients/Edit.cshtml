@@ -1,0 +1,69 @@
+@model ReceipeVault1.Models.Ingredient
+
+@{
+    ViewData["Title"] = "Edit Ingredient";
+}
+
+<h1>Edit Ingredient</h1>
+<hr />
+
+<div class="row">
+    <div class="col-md-6">
+        <form asp-action="Edit"
+              asp-route-id="@Model.IngredientId"
+              method="post">
+
+            <input type="hidden" asp-for="IngredientId" />
+
+            <div asp-validation-summary="ModelOnly"
+                 class="text-danger"></div>
+
+            <div class="mb-3">
+                <label asp-for="Name" class="form-label"></label>
+                <input asp-for="Name" class="form-control" />
+                <span asp-validation-for="Name"
+                      class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Quantity" class="form-label"></label>
+                <input asp-for="Quantity"
+                       class="form-control" type="number"
+                       step="0.01" min="0.01" />
+                <span asp-validation-for="Quantity"
+                      class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Unit" class="form-label"></label>
+                <input asp-for="Unit" class="form-control" />
+                <span asp-validation-for="Unit"
+                      class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="RecipeId" class="form-label">
+                    Select Recipe
+                </label>
+                <select asp-for="RecipeId"
+                        class="form-select"
+                        asp-items="ViewBag.RecipeId">
+                    <option value="">-- Select Recipe --</option>
+                </select>
+                <span asp-validation-for="RecipeId"
+                      class="text-danger"></span>
+            </div>
+
+            <button type="submit" class="btn btn-success">
+                Save Changes
+            </button>
+            <a asp-action="Index" class="btn btn-secondary">
+                Cancel
+            </a>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

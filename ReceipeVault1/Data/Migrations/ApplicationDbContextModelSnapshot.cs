@@ -224,7 +224,7 @@ namespace ReceipeVault1.Data.Migrations
                     b.ToTable("AspNetUserTokens", (string)null);
                 });
 
-            modelBuilder.Entity("RecipeVault.Models.Ingredient", b =>
+            modelBuilder.Entity("ReceipeVault1.Models.Ingredient", b =>
                 {
                     b.Property<int>("IngredientId")
                         .ValueGeneratedOnAdd()
@@ -238,7 +238,8 @@ namespace ReceipeVault1.Data.Migrations
                         .HasColumnType("nvarchar(100)");
 
                     b.Property<decimal>("Quantity")
-                        .HasColumnType("decimal(18,2)");
+                        .HasPrecision(10, 2)
+                        .HasColumnType("decimal(10,2)");
 
                     b.Property<int>("RecipeId")
                         .HasColumnType("int");
@@ -255,7 +256,7 @@ namespace ReceipeVault1.Data.Migrations
                     b.ToTable("Ingredients");
                 });
 
-            modelBuilder.Entity("RecipeVault.Models.Recipe", b =>
+            modelBuilder.Entity("ReceipeVault1.Models.Recipe", b =>
                 {
                     b.Property<int>("RecipeId")
                         .ValueGeneratedOnAdd()
@@ -336,9 +337,9 @@ namespace ReceipeVault1.Data.Migrations
                         .IsRequired();
                 });
 
-            modelBuilder.Entity("RecipeVault.Models.Ingredient", b =>
+            modelBuilder.Entity("ReceipeVault1.Models.Ingredient", b =>
                 {
-                    b.HasOne("RecipeVault.Models.Recipe", "Recipe")
+                    b.HasOne("ReceipeVault1.Models.Recipe", "Recipe")
                         .WithMany("Ingredients")
                         .HasForeignKey("RecipeId")
                         .OnDelete(DeleteBehavior.Cascade)
@@ -347,7 +348,7 @@ namespace ReceipeVault1.Data.Migrations
                     b.Navigation("Recipe");
                 });
 
-            modelBuilder.Entity("RecipeVault.Models.Recipe", b =>
+            modelBuilder.Entity("ReceipeVault1.Models.Recipe", b =>
                 {
                     b.Navigation("Ingredients");
                 });

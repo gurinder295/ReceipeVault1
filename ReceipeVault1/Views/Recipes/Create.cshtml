@@ -1,0 +1,59 @@
+@model ReceipeVault1.Models.Recipe
+
+@{
+    ViewData["Title"] = "Create Recipe";
+}
+
+<h1>Add New Recipe</h1>
+<hr />
+
+<div class="row">
+    <div class="col-md-6">
+        <form asp-action="Create" method="post">
+            <div asp-validation-summary="ModelOnly"
+                 class="text-danger"></div>
+
+            <div class="mb-3">
+                <label asp-for="Name" class="form-label"></label>
+                <input asp-for="Name" class="form-control" />
+                <span asp-validation-for="Name"
+                      class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Description" class="form-label"></label>
+                <textarea asp-for="Description"
+                          class="form-control"></textarea>
+                <span asp-validation-for="Description"
+                      class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="CookingTime" class="form-label"></label>
+                <input asp-for="CookingTime"
+                       class="form-control" type="number" min="1" />
+                <span asp-validation-for="CookingTime"
+                      class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Instructions" class="form-label"></label>
+                <textarea asp-for="Instructions"
+                          class="form-control" rows="5"></textarea>
+                <span asp-validation-for="Instructions"
+                      class="text-danger"></span>
+            </div>
+
+            <button type="submit" class="btn btn-success">
+                Save Recipe
+            </button>
+            <a asp-action="Index" class="btn btn-secondary">
+                Back
+            </a>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
