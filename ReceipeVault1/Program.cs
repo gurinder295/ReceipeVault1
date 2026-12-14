@@ -30,7 +30,16 @@ builder.Services.AddControllersWithViews();
 
 // Add Razor Pages for Identity
 builder.Services.AddRazorPages();
+// Google Social Authentication
+builder.Services.AddAuthentication()
+    .AddGoogle(options =>
+    {
+        options.ClientId = builder.Configuration[
+            "Authentication:Google:ClientId"]!;
 
+        options.ClientSecret = builder.Configuration[
+            "Authentication:Google:ClientSecret"]!;
+    });
 var app = builder.Build();
 
 // Development error handling
