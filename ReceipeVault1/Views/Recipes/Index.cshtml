@@ -12,15 +12,18 @@
                 Recipe Management
             </h1>
             <p class="text-muted">
-                View, create, edit and manage your recipes.
+                Browse and manage your favourite recipes.
             </p>
         </div>
 
-        <a asp-controller="Recipes"
-           asp-action="Create"
-           class="btn btn-success">
-            + Add New Recipe
-        </a>
+        @if (User.Identity?.IsAuthenticated == true)
+        {
+            <a asp-controller="Recipes"
+               asp-action="Create"
+               class="btn btn-success">
+                + Add New Recipe
+            </a>
+        }
     </div>
 
     @if (TempData["SuccessMessage"] != null)
@@ -52,23 +55,28 @@
                             <td>@recipe.CookingTime minutes</td>
                             <td>
                                 <div class="d-flex gap-2">
+
                                     <a asp-action="Details"
                                        asp-route-id="@recipe.RecipeId"
                                        class="btn btn-info btn-sm">
                                         Details
                                     </a>
 
-                                    <a asp-action="Edit"
-                                       asp-route-id="@recipe.RecipeId"
-                                       class="btn btn-primary btn-sm">
-                                        Edit
-                                    </a>
+                                    @if (User.Identity?.IsAuthenticated == true)
+                                    {
+                                        <a asp-action="Edit"
+                                           asp-route-id="@recipe.RecipeId"
+                                           class="btn btn-primary btn-sm">
+                                            Edit
+                                        </a>
 
-                                    <a asp-action="Delete"
-                                       asp-route-id="@recipe.RecipeId"
-                                       class="btn btn-danger btn-sm">
-                                        Delete
-                                    </a>
+                                        <a asp-action="Delete"
+                                           asp-route-id="@recipe.RecipeId"
+                                           class="btn btn-danger btn-sm">
+                                            Delete
+                                        </a>
+                                    }
+
                                 </div>
                             </td>
                         </tr>
@@ -81,13 +89,25 @@
     {
         <div class="alert alert-info text-center p-4">
             <h4>No Recipes Found</h4>
-            <p>
-                You have not added any recipes yet.
-            </p>
-            <a asp-action="Create"
-               class="btn btn-success">
-                Create Your First Recipe
-            </a>
+            <p>No recipes have been added yet.</p>
+
+            @if (User.Identity?.IsAuthenticated == true)
+            {
+                <a asp-action="Create"
+                   class="btn btn-success">
+                    Create Your First Recipe
+                </a>
+            }
+            else
+            {
+                <p>Please log in to add a recipe.</p>
+
+                <a asp-area="Identity"
+                   asp-page="/Account/Login"
+                   class="btn btn-primary">
+                    Login
+                </a>
+            }
         </div>
     }
 </div>

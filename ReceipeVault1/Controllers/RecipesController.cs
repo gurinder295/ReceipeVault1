@@ -2,10 +2,12 @@
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using ReceipeVault1.Data;
+using Microsoft.AspNetCore.Authorization;
 using ReceipeVault1.Models;
 
 namespace ReceipeVault1.Controllers
 {
+    [Authorize]
     public class RecipesController : Controller
     {
         private readonly ApplicationDbContext _context;
@@ -16,6 +18,7 @@ namespace ReceipeVault1.Controllers
         }
 
         // GET: Recipes
+        [AllowAnonymous]
         public async Task<IActionResult> Index()
         {
             var recipes = await _context.Recipes
@@ -23,9 +26,12 @@ namespace ReceipeVault1.Controllers
                 .ToListAsync();
 
             return View(recipes);
+        
         }
 
         // GET: Recipes/Details/5
+        // GET: Recipes/Details/5
+        [AllowAnonymous]
         public async Task<IActionResult> Details(int? id)
         {
             if (id == null)

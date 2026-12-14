@@ -4,23 +4,46 @@
     ViewData["Title"] = "Ingredient Details";
 }
 
-<h1>Ingredient Details</h1>
-<hr />
+<div class="container mt-4">
 
-<dl class="row">
-    <dt class="col-sm-3">Name</dt>
-    <dd class="col-sm-9">@Model.Name</dd>
+    <h1 class="text-success fw-bold">
+        Ingredient Details
+    </h1>
 
-    <dt class="col-sm-3">Quantity</dt>
-    <dd class="col-sm-9">@Model.Quantity</dd>
+    <hr />
 
-    <dt class="col-sm-3">Unit</dt>
-    <dd class="col-sm-9">@Model.Unit</dd>
+    <dl class="row">
 
-    <dt class="col-sm-3">Recipe</dt>
-    <dd class="col-sm-9">@Model.Recipe?.Name</dd>
-</dl>
+        <dt class="col-sm-3">Name</dt>
+        <dd class="col-sm-9">@Model.Name</dd>
 
-<a asp-action="Edit" asp-route-id="@Model.IngredientId"
-   class="btn btn-primary">Edit</a>
-<a asp-action="Index" class="btn btn-secondary">Back</a>
+        <dt class="col-sm-3">Quantity</dt>
+        <dd class="col-sm-9">@Model.Quantity</dd>
+
+        <dt class="col-sm-3">Unit</dt>
+        <dd class="col-sm-9">@Model.Unit</dd>
+
+        <dt class="col-sm-3">Recipe</dt>
+        <dd class="col-sm-9">@Model.Recipe?.Name</dd>
+
+    </dl>
+
+    <div class="d-flex gap-2 mt-4">
+
+        @if (User.Identity?.IsAuthenticated == true)
+        {
+            <a asp-action="Edit"
+               asp-route-id="@Model.IngredientId"
+               class="btn btn-primary">
+                Edit
+            </a>
+        }
+
+        <a asp-action="Index"
+           class="btn btn-secondary">
+            Back
+        </a>
+
+    </div>
+
+</div>

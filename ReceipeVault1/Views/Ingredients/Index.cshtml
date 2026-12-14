@@ -4,45 +4,81 @@
     ViewData["Title"] = "Ingredients";
 }
 
-<h1>Ingredient Management</h1>
-<p>Manage ingredients associated with your recipes.</p>
+<div class="container mt-4">
 
-<a asp-action="Create" class="btn btn-success mb-3">
-    Add New Ingredient
-</a>
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h1 class="text-success fw-bold">
+                Ingredient Management
+            </h1>
 
-<table class="table table-striped table-bordered">
-    <thead>
-        <tr>
-            <th>Name</th>
-            <th>Quantity</th>
-            <th>Unit</th>
-            <th>Recipe</th>
-            <th>Actions</th>
-        </tr>
-    </thead>
-    <tbody>
-        @foreach (var item in Model)
+            <p class="text-muted">
+                Browse ingredients associated with your recipes.
+            </p>
+        </div>
+
+        @if (User.Identity?.IsAuthenticated == true)
         {
-            <tr>
-                <td>@item.Name</td>
-                <td>@item.Quantity</td>
-                <td>@item.Unit</td>
-                <td>@item.Recipe?.Name</td>
-                <td>
-                    <a asp-action="Edit"
-                       asp-route-id="@item.IngredientId"
-                       class="btn btn-primary btn-sm">Edit</a>
-
-                    <a asp-action="Details"
-                       asp-route-id="@item.IngredientId"
-                       class="btn btn-info btn-sm">Details</a>
-
-                    <a asp-action="Delete"
-                       asp-route-id="@item.IngredientId"
-                       class="btn btn-danger btn-sm">Delete</a>
-                </td>
-            </tr>
+            <a asp-action="Create"
+               class="btn btn-success">
+                + Add New Ingredient
+            </a>
         }
-    </tbody>
-</table>
+    </div>
+
+    <div class="table-responsive">
+        <table class="table table-striped table-bordered table-hover">
+
+            <thead class="table-success">
+                <tr>
+                    <th>Name</th>
+                    <th>Quantity</th>
+                    <th>Unit</th>
+                    <th>Recipe</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td>@item.Name</td>
+                        <td>@item.Quantity</td>
+                        <td>@item.Unit</td>
+                        <td>@item.Recipe?.Name</td>
+
+                        <td>
+                            <div class="d-flex gap-2">
+
+                                <a asp-action="Details"
+                                   asp-route-id="@item.IngredientId"
+                                   class="btn btn-info btn-sm">
+                                    Details
+                                </a>
+
+                                @if (User.Identity?.IsAuthenticated == true)
+                                {
+                                    <a asp-action="Edit"
+                                       asp-route-id="@item.IngredientId"
+                                       class="btn btn-primary btn-sm">
+                                        Edit
+                                    </a>
+
+                                    <a asp-action="Delete"
+                                       asp-route-id="@item.IngredientId"
+                                       class="btn btn-danger btn-sm">
+                                        Delete
+                                    </a>
+                                }
+
+                            </div>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+
+        </table>
+    </div>
+
+</div>

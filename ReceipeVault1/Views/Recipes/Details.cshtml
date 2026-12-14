@@ -4,39 +4,64 @@
     ViewData["Title"] = "Recipe Details";
 }
 
-<h1>@Model.Name</h1>
-<hr />
+<div class="container mt-4">
 
-<dl class="row">
-    <dt class="col-sm-3">Description</dt>
-    <dd class="col-sm-9">@Model.Description</dd>
+    <h1 class="text-success fw-bold">@Model.Name</h1>
 
-    <dt class="col-sm-3">Cooking Time</dt>
-    <dd class="col-sm-9">@Model.CookingTime minutes</dd>
+    <hr />
 
-    <dt class="col-sm-3">Instructions</dt>
-    <dd class="col-sm-9" style="white-space: pre-line">@Model.Instructions</dd>
-</dl>
+    <dl class="row">
 
-<h3>Ingredients</h3>
+        <dt class="col-sm-3">Description</dt>
+        <dd class="col-sm-9">@Model.Description</dd>
 
-@if (Model.Ingredients.Any())
-{
-    <ul class="list-group mb-3">
-        @foreach (var ingredient in Model.Ingredients)
+        <dt class="col-sm-3">Cooking Time</dt>
+        <dd class="col-sm-9">@Model.CookingTime minutes</dd>
+
+        <dt class="col-sm-3">Instructions</dt>
+        <dd class="col-sm-9" style="white-space: pre-line">
+            @Model.Instructions
+        </dd>
+
+    </dl>
+
+    <h3 class="text-success">Ingredients</h3>
+
+    @if (Model.Ingredients.Any())
+    {
+        <ul class="list-group mb-3">
+
+            @foreach (var ingredient in Model.Ingredients)
+            {
+                <li class="list-group-item">
+                    @ingredient.Name -
+                    @ingredient.Quantity @ingredient.Unit
+                </li>
+            }
+
+        </ul>
+    }
+    else
+    {
+        <p>No ingredients added yet.</p>
+    }
+
+    <div class="d-flex gap-2 mt-4">
+
+        @if (User.Identity?.IsAuthenticated == true)
         {
-            <li class="list-group-item">
-                @ingredient.Name -
-                @ingredient.Quantity @ingredient.Unit
-            </li>
+            <a asp-action="Edit"
+               asp-route-id="@Model.RecipeId"
+               class="btn btn-primary">
+                Edit
+            </a>
         }
-    </ul>
-}
-else
-{
-    <p>No ingredients added yet.</p>
-}
 
-<a asp-action="Edit" asp-route-id="@Model.RecipeId"
-   class="btn btn-primary">Edit</a>
-<a asp-action="Index" class="btn btn-secondary">Back</a>
+        <a asp-action="Index"
+           class="btn btn-secondary">
+            Back
+        </a>
+
+    </div>
+
+</div>
